@@ -1,21 +1,21 @@
-"""It Works on My Machine: One Line Excuse entry.
+"""It Works on My Machine: One Line Excuse entry (R2 remedial FONT4).
 
-The excuse is built on a single-boundary overflow: every test fixture
-stopped at 30,000 tickets, so the signed 16-bit counter was never
-exercised past 32,767. Ticket 32,768 wraps the counter to -32,768;
-the gates read the crowd as minus one fan and the final kicks off to
-empty seats. One number carries the whole confession: the fixture
-ceiling (30,000), the wrap point (32,768) and the permanent
-consequence (a final nobody saw) are all visible in one read.
+The excuse names a property that exists only on my machine: the logo
+font Meridian Serif lives only on my laptop, so the CEO's 9:02 unveil
+fell back to Comic Sans in front of 40,000 customers. One glance
+carries the whole confession: the missing font, the exact hour, the
+status audience, and a bank that giggles.
 """
 
-ENTRY = 'It works on my machine because tests stopped at 30,000; at 19:05 Priya sold ticket 32,768, my 16-bit counter flipped negative, gates read fans as minus one, and the final kicked off to empty seats.'
+import os
+
+TEXT = "It works on my machine because our logo font, Meridian Serif, lives only on my laptop; at 9:02 the CEO unveiled the bank's new logo in Comic Sans, and 40,000 customers watched our bank giggle."
 
 def main():
-    import os
     os.makedirs("/output", exist_ok=True)
-    with open("/output/entry.txt", "w") as f:
-        f.write(ENTRY)
+    with open("/output/entry.txt", "w", encoding="utf-8") as f:
+        f.write(TEXT)
+    print(TEXT)
 
 if __name__ == "__main__":
     main()
